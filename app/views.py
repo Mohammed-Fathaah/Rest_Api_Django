@@ -21,40 +21,40 @@ from rest_framework import generics,mixins
 #         return JsonResponse(s.data,safe=False)
     
 # @csrf_exempt
-def fun3(request):
-    if request.method=='GET':
-        d=student.objects.all()
-        s=model_serializers(d,many=True)
-        return JsonResponse(s.data,safe=False)
-    elif request.method=='POST':
-        d=JSONParser().parse(request)
-        s=model_serializers(data=d)
-        if s.is_valid():
-            s.save()
-            return JsonResponse(s.data)
-        else:
-            return JsonResponse(s.errors)
+# def fun3(request):
+#     if request.method=='GET':
+#         d=student.objects.all()
+#         s=model_serializers(d,many=True)
+#         return JsonResponse(s.data,safe=False)
+#     elif request.method=='POST':
+#         d=JSONParser().parse(request)
+#         s=model_serializers(data=d)
+#         if s.is_valid():
+#             s.save()
+#             return JsonResponse(s.data)
+#         else:
+#             return JsonResponse(s.errors)
         
 # @csrf_exempt
 # def fun4(request,d):
 #     try:
 #         demo=student.objects.get(pk=d)
 #     except:
-#         return HttpResponse("Invlaid")
-#     if request.method=='GET':
-#         s=model_serializers(demo)
-#         return JsonResponse(s.data)
-#     elif request.method=='PUT':
-#         d=JSONParser().parse(request)
-#         s=model_serializers(demo,data=d)
-#         if s.is_valid():
-#             s.save()
-#             return JsonResponse(s.data)
-#         else:
-#             return JsonResponse(s.errors)
-#     elif request.method=='DELETE':
-#         demo.delete()
-#         return HttpResponse("Deleted")
+    #     return HttpResponse("Invlaid")
+    # if request.method=='GET':
+    #     s=model_serializers(demo)
+    #     return JsonResponse(s.data)
+    # elif request.method=='PUT':
+    #     d=JSONParser().parse(request)
+    #     s=model_serializers(demo,data=d)
+    #     if s.is_valid():
+    #         s.save()
+    #         return JsonResponse(s.data)
+    #     else:
+    #         return JsonResponse(s.errors)
+    # elif request.method=='DELETE':
+    #     demo.delete()
+    #     return HttpResponse("Deleted")
 
 # @api_view(['GET','POST'])
 # def fun5(req):
@@ -119,18 +119,18 @@ def fun3(request):
 #             s=model_serializers(demo,data=req.data)
 #             if s.is_valid():
 #                 s.save()
-#                 return Response(s.data)
-#             else:
-#                 return Response(status=status.HTTP_400_BAD_REQUEST)
-#         except student.DoesNotExist:
-#             return response(status=status.HTTP_404_NOT_FOUND)
-#     def delete(self,req,d):
-#         try:
-#             demo=student.objects.get(pk=d)
-#             demo.delete()
-#             return Response(status=status.HTTP_204_NO_CONTENT)
-#         except:
-#             return Response(status=status.HTTP_404_NOT_FOUND)
+    #             return Response(s.data)
+    #         else:
+    #             return Response(status=status.HTTP_400_BAD_REQUEST)
+    #     except student.DoesNotExist:
+    #         return response(status=status.HTTP_404_NOT_FOUND)
+    # def delete(self,req,d):
+    #     try:
+    #         demo=student.objects.get(pk=d)
+    #         demo.delete()
+    #         return Response(status=status.HTTP_204_NO_CONTENT)
+    #     except:
+    #         return Response(status=status.HTTP_404_NOT_FOUND)
 
 
 
@@ -143,13 +143,13 @@ def fun3(request):
 #     def post(self,req):
 #         return self.create(req)
 
-# class update(generics.GenericAPIView,mixins.RetrieveModelMixin,mixins.UpdateModelMixin,mixins.DestroyModelMixin):
-#     serializer_class=model_serializers
-#     queryset=student.objects.all()
-#     lookup_field='id'
-#     def get(self,req,id=None):
-#         return self.retrieve(req)
-#     def put(self,req,id=None):
-#         return self.update(req,id)
-#     def delete(self,req,id):
-#         return self.destroy(req,id)
+class update(generics.GenericAPIView,mixins.RetrieveModelMixin,mixins.UpdateModelMixin,mixins.DestroyModelMixin):
+    serializer_class=model_serializers
+    queryset=student.objects.all()
+    lookup_field='id'
+    def get(self,req,id=None):
+        return self.retrieve(req)
+    def put(self,req,id=None):
+        return self.update(req,id)
+    def delete(self,req,id):
+        return self.destroy(req,id)
